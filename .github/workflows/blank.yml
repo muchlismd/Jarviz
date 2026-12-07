@@ -14,12 +14,20 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
-      - name: Unzip project
-        run: unzip -q Jarvis.zip
+      - name: Ekstrak proyek Vosk
+        run: |
+          rm -rf Jarvis
+          unzip -o Jarvis-vosk.zip
+      - name: Unduh model Vosk
+        run: |
+          curl -L -o model.zip https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
+          unzip -q model.zip
+          mkdir -p Jarvis/app/src/main/assets
+          mv vosk-model-small-en-us-0.15 Jarvis/app/src/main/assets/model-en-us
       - name: Build
         working-directory: Jarvis
         run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: Jarvis-APK
+          name: Jarvis-debug-apk
           path: Jarvis/app/build/outputs/apk/debug/app-debug.apk
